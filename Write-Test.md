@@ -47,6 +47,8 @@ robot.receive(msg, function() {
 If you decide to use Sinon.JS and the testing function did not accept any callback. Use setTimeout instead.
 
 ```javascript
+// #2-2 Using Sinon.JS
+var stub = sinon.stub(adapter, '_sendReply');
 robot.receive(msg);
 
 setTimeout(function(){
