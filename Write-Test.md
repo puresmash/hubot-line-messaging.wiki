@@ -44,7 +44,7 @@ robot.receive(msg, function() {
 });
 ```
 
-if you decide to use Sinon.JS and the testing function did not accept callback. Use setTimeout instead.
+If you decide to use Sinon.JS and the testing function did not accept any callback. Use setTimeout instead.
 
 ```javascript
 robot.receive(msg);
