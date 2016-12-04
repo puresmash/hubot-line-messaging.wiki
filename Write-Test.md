@@ -34,6 +34,7 @@ adapter.forTesting(function(envelope, msgObjs){
 
 ```javascript
 // #2 Using Sinon.JS
+// msg should be a TextMessage or another Message that was prepared
 var stub = sinon.stub(adapter, '_sendReply');
 robot.receive(msg, function() {
     sinon.assert.calledOnce(stub);
@@ -41,4 +42,17 @@ robot.receive(msg, function() {
     stub.restore();
     done();
 });
+```
+
+if you decide to use Sinon.JS and the testing function did not accept callback. Use setTimeout instead.
+
+```javascript
+robot.receive(msg);
+
+setTimeout(function(){
+    sinon.assert.calledOnce(stub);
+    sinon.assert.calledWith(stub, expected);
+    stub.restore();
+    done();
+}, 10);
 ```
