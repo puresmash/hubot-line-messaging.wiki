@@ -33,7 +33,7 @@ adapter.forTesting(function(envelope, msgObjs){
 ```
 
 ```javascript
-// #2 Using Sinon.JS
+// #2-1 Using Sinon.JS
 // msg should be a TextMessage or another Message that was prepared
 var stub = sinon.stub(adapter, '_sendReply');
 robot.receive(msg, function() {
