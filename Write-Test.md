@@ -34,6 +34,7 @@ adapter.forTesting(function(envelope, msgObjs){
 
 ```javascript
 // #2 Using Sinon.JS
+var stub = sinon.stub(adapter, '_sendReply');
 robot.receive(msg, function() {
     sinon.assert.calledOnce(stub);
     sinon.assert.calledWith(stub, expected);
